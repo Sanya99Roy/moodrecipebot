@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chef Shavi 🍳</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet"/>
+<style>
+  :root{--pink:#ffb6c1;--peach:#ffcba4;--cream:#fff5f0;--rose:#ff8fa3;--text:#5c3d4e;--muted:#c4899a;--shadow:rgba(255,143,163,0.18);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);}
+  body::before{content:'';position:fixed;inset:0;z-index:0;
+    background:radial-gradient(ellipse at 10% 20%,#ffd6e0 0%,transparent 50%),
+    radial-gradient(ellipse at 90% 80%,#ffd6b8 0%,transparent 50%);pointer-events:none;}
+  .page{position:relative;z-index:1;display:flex;height:100vh;overflow:hidden;}
+
+  /* LEFT */
+  .left{width:320px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;
+    padding:16px;background:rgba(255,255,255,0.6);backdrop-filter:blur(12px);
+    border-right:1.5px solid rgba(255,182,193,0.35);gap:12px;overflow-y:auto;}
+  .chef-card{width:100%;background:linear-gradient(145deg,#fff0f5,#ffe8d6);border-radius:24px;
+    border:2px solid rgba(255,182,193,0.5);padding:14px;text-align:center;position:relative;overflow:hidden;flex-shrink:0;}
+  .chef-card::before{content:'🌸';position:absolute;top:6px;left:10px;font-size:16px;animation:float 3s ease-in-out infinite;}
+  .chef-card::after{content:'';position:absolute;top:6px;right:10px;font-size:14px;animation:float 3s ease-in-out infinite 1s;}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .chef-row{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+  .chef-avatar{width:110px;height:110px;border-radius:50%;
+    border:4px solid white;overflow:hidden;flex-shrink:0;
+    box-shadow:0 8px 24px var(--shadow);animation:float 4s ease-in-out infinite;}
+  .chef-info{text-align:left;}
+  .chef-name{font-family:'Pacifico',cursive;font-size:18px;color:var(--rose);line-height:1.2;}
+  .chef-tagline{font-size:11px;color:var(--muted);font-weight:700;}
+  .speech-bubble{background:white;border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:12px;
+    color:var(--text);font-weight:700;line-height:1.5;border:1.5px solid rgba(255,182,193,0.4);text-align:left;}
+  .mood-title{font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-align:center;width:100%;}
+  .mood-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;}
+  .mood-btn{padding:10px 6px;border-radius:16px;border:2px solid transparent;background:white;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:4px;font-family:'Nunito',sans-serif;
+    font-size:11px;font-weight:800;color:var(--text);box-shadow:0 3px 10px var(--shadow);
+    transition:all 0.2s cubic-bezier(0.34,1.56,0.64,1);}
+  .mood-btn:hover{transform:translateY(-2px) scale(1.03);}
+  .mood-btn.active{border-color:var(--mood-color);background:var(--mood-bg);transform:translateY(-2px);}
+  .mood-icon{font-size:22px;}
+  .clear-btn{width:100%;padding:9px;border-radius:12px;border:2px dashed rgba(255,182,193,0.5);
+    background:transparent;cursor:pointer;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;
+    color:var(--muted);transition:all 0.15s;}
+  .clear-btn:hover{border-color:var(--rose);color:var(--rose);background:#fff5f7;}
+
+  /* RIGHT */
+  .right{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+  .topbar{padding:14px 20px;background:rgba(255,255,255,0.6);backdrop-filter:blur(8px);
+    border-bottom:1.5px solid rgba(255,182,193,0.25);display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .app-title{font-family:'Pacifico',cursive;font-size:18px;color:var(--rose);}
+  .mood-pill{padding:4px 12px;border-radius:999px;background:white;border:2px solid rgba(255,182,193,0.4);
+    font-size:11px;font-weight:800;color:var(--muted);transition:all 0.2s;}
+  .chat-area{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;}
+  .chat-area::-webkit-scrollbar{width:4px;}
+  .chat-area::-webkit-scrollbar-thumb{background:rgba(255,182,193,0.4);border-radius:4px;}
+
+  /* welcome */
+  .welcome{text-align:center;margin:auto;padding:30px 20px;max-width:400px;}
+  .welcome-emoji{font-size:52px;margin-bottom:12px;animation:float 3s ease-in-out infinite;display:block;}
+  .welcome-title{font-family:'Pacifico',cursive;font-size:26px;color:var(--rose);margin-bottom:8px;}
+  .welcome-sub{font-size:13px;color:var(--muted);font-weight:700;line-height:1.7;}
+
+  /* pranic / non-pranic buttons */
+  .prana-section{animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);width:100%;}
+  .prana-title{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:12px;text-align:center;}
+  .prana-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;}
+
+  .prana-btn{padding:18px 10px;border-radius:20px;border:none;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Nunito',sans-serif;
+    font-weight:800;font-size:13px;color:white;box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    transition:all 0.2s cubic-bezier(0.34,1.56,0.64,1);position:relative;}
+  .prana-btn:hover{transform:translateY(-4px) scale(1.04);}
+  .prana-btn.pranic{background:linear-gradient(135deg,#4caf50,#81c784);}
+  .prana-btn.nonpranic{background:linear-gradient(135deg,#ef5350,#e57373);}
+  .prana-btn .prana-icon{font-size:28px;}
+  .prana-btn .prana-label{font-size:13px;}
+  .prana-btn .prana-sub{font-size:10px;opacity:0.9;font-weight:600;}
+
+  /* tooltip on hover */
+.tooltip{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);
+    background:#333;color:white;font-size:11px;font-weight:600;line-height:1.5;
+    padding:10px 14px;border-radius:12px;width:200px;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity 0.2s;z-index:100;white-space:normal;}
+  ..tooltip::after{content:'';position:absolute;bottom:100%;left:50%;transform:translateX(-50%);
+    border:6px solid transparent;border-bottom-color:#333;}
+  .prana-btn:hover .tooltip{opacity:1;}
+
+  /* food grid */
+  .food-section{animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+  .food-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .back-btn{background:white;border:2px solid rgba(255,182,193,0.5);border-radius:10px;
+    padding:5px 12px;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;
+    font-family:'Nunito',sans-serif;transition:all 0.15s;}
+  .back-btn:hover{border-color:var(--rose);color:var(--rose);}
+  .food-title{font-size:13px;font-weight:800;color:var(--muted);}
+  .food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .food-card{background:white;border-radius:18px;border:2px solid rgba(255,182,193,0.3);
+    padding:14px 8px;text-align:center;cursor:pointer;box-shadow:0 4px 14px var(--shadow);
+    transition:all 0.2s cubic-bezier(0.34,1.56,0.64,1);}
+  .food-card:hover{transform:translateY(-4px) scale(1.04);border-color:var(--rose);box-shadow:0 8px 22px var(--shadow);}
+  .food-card.green-card{border-color:rgba(76,175,80,0.3);}
+  .food-card.green-card:hover{border-color:#4caf50;}
+  .food-card.red-card{border-color:rgba(239,83,80,0.3);}
+  .food-card.red-card:hover{border-color:#ef5350;}
+  .food-emoji{font-size:30px;display:block;margin-bottom:6px;}
+  .food-name{font-size:12px;font-weight:800;color:var(--text);}
+  .food-desc{font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;}
+
+  /* messages */
+  .msg-row{display:flex;gap:10px;align-items:flex-end;animation:popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);}
+  .msg-row.user{flex-direction:row-reverse;}
+  @keyframes popIn{from{opacity:0;transform:scale(0.85) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  .avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:17px;flex-shrink:0;box-shadow:0 3px 8px var(--shadow);}
+  .avatar.bot{background:linear-gradient(135deg,#ffb6c1,#ffcba4);border:2px solid white;}
+  .avatar.user{background:linear-gradient(135deg,#ff8fa3,#ffb347);border:2px solid white;font-size:12px;font-weight:900;color:white;}
+  .bubble{max-width:70%;padding:11px 15px;font-size:13px;line-height:1.7;font-weight:600;white-space:pre-wrap;word-break:break-word;}
+  .bubble.bot{background:white;border-radius:18px 18px 18px 4px;border:1.5px solid rgba(255,182,193,0.3);color:var(--text);box-shadow:0 4px 12px var(--shadow);}
+  .bubble.user{background:linear-gradient(135deg,#ff8fa3,#ffb06e);border-radius:18px 18px 4px 18px;color:white;}
+  .bubble.typing::after{content:' ●●●';animation:blink 1s infinite;color:var(--pink);}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+  .yt-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:7px 14px;
+    border-radius:20px;background:#ff0000;color:white;font-size:12px;font-weight:800;
+    text-decoration:none;transition:all 0.15s;}
+  .yt-btn:hover{background:#cc0000;transform:scale(1.04);}
+
+  /* input */
+  .input-bar{padding:12px 18px 18px;background:rgba(255,255,255,0.6);backdrop-filter:blur(8px);
+    border-top:1.5px solid rgba(255,182,193,0.25);display:flex;gap:10px;align-items:flex-end;flex-shrink:0;}
+  .input-wrap{flex:1;background:white;border:2px solid rgba(255,182,193,0.4);border-radius:18px;
+    padding:10px 14px;display:flex;align-items:center;box-shadow:0 4px 10px var(--shadow);transition:border-color 0.15s;}
+  .input-wrap:focus-within{border-color:var(--rose);}
+  .chat-input{flex:1;background:none;border:none;outline:none;font-family:'Nunito',sans-serif;
+    font-size:13px;font-weight:600;color:var(--text);resize:none;max-height:90px;line-height:1.5;}
+  .chat-input::placeholder{color:#e0a0b0;}
+  .send-btn{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ff8fa3,#ffb06e);
+    border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:19px;
+    flex-shrink:0;box-shadow:0 5px 14px rgba(255,143,163,0.4);transition:all 0.2s cubic-bezier(0.34,1.56,0.64,1);}
+  .send-btn:hover{transform:scale(1.1) rotate(10deg);}
+  .send-btn:disabled{opacity:0.4;cursor:default;transform:none;}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="left">
+    <div class="chef-card">
+      <div class="chef-row">
+        <div class="chef-avatar"><img src="/static/chef.png" alt="Chef Shavi" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/></div>
+        <div class="chef-info">
+          <div class="chef-name">Chef Shavi</div>
+          <div class="chef-tagline">Your recipe bestie 🩷 </div>
+        </div>
+      </div>
+      <div class="speech-bubble" id="speech">Hiii! Pick your mood &amp; I'll find yummy recipes! 🍽️</div>
+    </div>
+    <div class="mood-title">How are you feeling?</div>
+    <div class="mood-grid">
+      <button class="mood-btn" data-mood="happy"       style="--mood-color:#f9a825;--mood-bg:#fffde7"><span class="mood-icon">🌟</span>Happy</button>
+      <button class="mood-btn" data-mood="comfort"     style="--mood-color:#e91e8c;--mood-bg:#fce4ec"><span class="mood-icon">🫂</span>Comfort</button>
+      <button class="mood-btn" data-mood="lazy"        style="--mood-color:#43a047;--mood-bg:#e8f5e9"><span class="mood-icon">🛋️</span>Lazy</button>
+      <button class="mood-btn" data-mood="adventurous" style="--mood-color:#e64a19;--mood-bg:#fbe9e7"><span class="mood-icon">🌍</span>Adventurous</button>
+      <button class="mood-btn" data-mood="tired"       style="--mood-color:#7b1fa2;--mood-bg:#f3e5f5"><span class="mood-icon">😴</span>Tired</button>
+      <button class="mood-btn" data-mood="excited"     style="--mood-color:#0288d1;--mood-bg:#e1f5fe"><span class="mood-icon">🎉</span>Excited</button>
+    </div>
+    <button class="clear-btn" onclick="clearChat()">🗑️ Clear chat</button>
+  </aside>
+
+  <main class="right">
+    <div class="topbar">
+      <span class="app-title">MoodRecipeBot</span>
+      <span class="mood-pill" id="mood-pill">🌸 Pick a mood!</span>
+    </div>
+    <div class="chat-area" id="chat-area">
+      <div class="welcome" id="welcome">
+        <img src="/static/chef.png" style="width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid white;box-shadow:0 8px 24px rgba(255,143,163,0.3);animation:float 4s ease-in-out infinite;margin-bottom:12px;display:block;margin-left:auto;margin-right:auto;"/>
+        <div class="welcome-title">Hii! I'm Chef Shavi!</div>
+        <p class="welcome-sub">Pick your mood → choose Pranic or Non-Pranic → pick a dish → watch on YouTube! 🍜🎂🥗</p>
+      </div>
+    </div>
+    <div class="input-bar">
+      <div class="input-wrap">
+        <textarea class="chat-input" id="chat-input" rows="1" placeholder="Pick a mood first! 🌸" disabled></textarea>
+      </div>
+      <button class="send-btn" id="send-btn" disabled onclick="sendMessage()">🚀</button>
+      
+    </div>
+  </main>
+</div>
+
+<script>
+const moodData = {
+  happy:       {emoji:'🌟',label:'Happy',      speech:"Yay you're happy! 🌟 Choose your food type!"},
+  comfort:     {emoji:'🫂',label:'Comfort',     speech:"Need a warm hug? 🫂 Pick your food type!"},
+  lazy:        {emoji:'🛋️',label:'Lazy',        speech:"No energy? 🛋️ Pick your food type!"},
+  adventurous: {emoji:'🌍',label:'Adventurous', speech:"Feeling bold! 🌍 Pick your food type!"},
+  tired:       {emoji:'😴',label:'Tired',       speech:"Feeling tired? 😴 Pick your food type!"},
+  excited:     {emoji:'🎉',label:'Excited',     speech:"So excited! 🎉 Pick your food type!"},
+};
+
+const foodData = {
+  happy:{
+    pranic:[
+      {emoji:'🍉',name:'Watermelon Juice',desc:'Refreshing!',  search:'watermelon juice recipe'},
+      {emoji:'🥗',name:'Rainbow Salad',   desc:'Colourful!',   search:'rainbow salad recipe'},
+      {emoji:'🍓',name:'Berry Smoothie',  desc:'Energy boost!',search:'berry smoothie recipe'},
+      {emoji:'🥭',name:'Mango Lassi',     desc:'Tropical!',    search:'mango lassi recipe'},
+      {emoji:'🍋',name:'Lemonade',        desc:'Tangy & fun!', search:'fresh lemonade recipe'},
+      {emoji:'🥝',name:'Fruit Bowl',      desc:'Vibrant!',     search:'healthy fruit bowl recipe'},
+    ],
+    nonpranic:[
+      {emoji:'🎂',name:'Birthday Cake',   desc:'Celebratory!', search:'easy birthday cake recipe'},
+      {emoji:'🍕',name:'Party Pizza',     desc:'Share the joy!',search:'homemade party pizza recipe'},
+      {emoji:'🍩',name:'Donuts',          desc:'Sweet treat!', search:'homemade glazed donuts recipe'},
+      {emoji:'🍪',name:'Cookies',         desc:'Share & enjoy!',search:'chocolate chip cookies recipe'},
+      {emoji:'🧁',name:'Cupcakes',        desc:'Cute & fun!',  search:'easy cupcakes recipe'},
+      {emoji:'🥂',name:'Mocktail',        desc:'Cheers!',      search:'easy mocktail recipe party'},
+    ],
+  },
+  comfort:{
+    pranic:[
+      {emoji:'🍵',name:'Herbal Tea',      desc:'Soothing!',    search:'herbal tea recipe calming'},
+      {emoji:'🥣',name:'Oatmeal Bowl',    desc:'Warm & cozy!', search:'creamy oatmeal recipe'},
+      {emoji:'🍌',name:'Banana Smoothie', desc:'Comforting!',  search:'banana smoothie recipe'},
+      {emoji:'🥕',name:'Veggie Soup',     desc:'Healing!',     search:'vegetable soup recipe healthy'},
+      {emoji:'🫚',name:'Golden Milk',     desc:'Turmeric hug!',search:'golden milk turmeric recipe'},
+      {emoji:'🍐',name:'Poached Pear',    desc:'Gentle sweet!',search:'poached pear recipe'},
+    ],
+    nonpranic:[
+      {emoji:'🍜',name:'Ramen',           desc:'Warm hug!',    search:'easy homemade ramen recipe'},
+      {emoji:'🧀',name:'Mac & Cheese',    desc:'So cozy!',     search:'creamy mac and cheese recipe'},
+      {emoji:'🍲',name:'Dal Khichdi',     desc:'Desi comfort!',search:'dal khichdi recipe'},
+      {emoji:'☕',name:'Hot Chocolate',   desc:'Soothing!',    search:'creamy hot chocolate recipe'},
+      {emoji:'🍞',name:'French Toast',    desc:'Warm & sweet!',search:'french toast recipe easy'},
+      {emoji:'🥘',name:'Chicken Soup',    desc:'Classic comfort!',search:'homemade chicken soup recipe'},
+    ],
+  },
+  lazy:{
+    pranic:[
+      {emoji:'🥤',name:'Green Smoothie',  desc:'No cook!',     search:'green smoothie recipe easy'},
+      {emoji:'🫓',name:'Avocado Toast',   desc:'5 mins!',      search:'avocado toast recipe'},
+      {emoji:'🍌',name:'Banana Shake',    desc:'2 mins!',      search:'banana milkshake recipe easy'},
+      {emoji:'🥗',name:'Simple Salad',    desc:'No cook!',     search:'easy simple salad recipe'},
+      {emoji:'🫐',name:'Yogurt & Berries',desc:'Just mix!',    search:'yogurt berries healthy bowl'},
+      {emoji:'🍎',name:'Apple & PB',      desc:'No cook!',     search:'apple peanut butter snack'},
+    ],
+    nonpranic:[
+      {emoji:'🥪',name:'Sandwich',        desc:'5 mins!',      search:'easy sandwich recipe quick'},
+      {emoji:'🍳',name:'Egg Fried Rice',  desc:'15 mins!',     search:'egg fried rice recipe easy'},
+      {emoji:'🌮',name:'Quick Tacos',     desc:'Super fast!',  search:'easy quick tacos recipe'},
+      {emoji:'🫕',name:'One Pot Pasta',   desc:'Easy cleanup!',search:'one pot pasta recipe'},
+      {emoji:'🍜',name:'Maggi Upgrade',   desc:'Upgraded!',    search:'upgraded maggi noodles recipe'},
+      {emoji:'🥚',name:'Omelette',        desc:'10 mins!',     search:'fluffy omelette recipe easy'},
+    ],
+  },
+  adventurous:{
+    pranic:[
+      {emoji:'🥬',name:'Raw Salad Bowl',  desc:'Wild greens!', search:'raw vegan salad bowl recipe'},
+      {emoji:'🌿',name:'Spirulina Shake', desc:'Superfood!',   search:'spirulina smoothie recipe'},
+      {emoji:'🥑',name:'Acai Bowl',       desc:'Exotic!',      search:'acai bowl recipe'},
+      {emoji:'🫛',name:'Edamame Bowl',    desc:'Japanese!',    search:'edamame salad bowl recipe'},
+      {emoji:'🌱',name:'Sprout Salad',    desc:'Alive food!',  search:'sprout salad recipe healthy'},
+      {emoji:'🥥',name:'Coconut Chia',    desc:'Tropical!',    search:'coconut chia pudding recipe'},
+    ],
+    nonpranic:[
+      {emoji:'🍱',name:'Sushi',           desc:'Japanese!',    search:'homemade sushi recipe beginner'},
+      {emoji:'🥘',name:'Moroccan Tagine', desc:'Exotic!',      search:'moroccan chicken tagine recipe'},
+      {emoji:'🫔',name:'Korean BBQ',      desc:'Bold flavors!',search:'korean bbq recipe at home'},
+      {emoji:'🍛',name:'Thai Curry',      desc:'Spicy & rich!',search:'thai green curry recipe'},
+      {emoji:'🥙',name:'Falafel',         desc:'Middle Eastern!',search:'homemade falafel recipe'},
+      {emoji:'🍝',name:'Truffle Pasta',   desc:'Fancy!',       search:'truffle pasta recipe easy'},
+    ],
+  },
+  tired:{
+    pranic:[
+      {emoji:'🍵',name:'Chamomile Tea',   desc:'Relaxing!',    search:'chamomile tea recipe'},
+      {emoji:'🥣',name:'Curd Rice',       desc:'So easy!',     search:'curd rice recipe south indian'},
+      {emoji:'🍌',name:'Banana & Honey',  desc:'Energy boost!',search:'banana honey energy snack'},
+      {emoji:'🫚',name:'Warm Turmeric Milk',desc:'Healing!',   search:'turmeric milk recipe golden'},
+      {emoji:'🍐',name:'Simple Fruit',    desc:'No effort!',   search:'easy fruit snack plate'},
+      {emoji:'🥛',name:'Warm Milk',       desc:'Sleep well!',  search:'warm milk honey recipe sleep'},
+    ],
+    nonpranic:[
+      {emoji:'🥣',name:'Khichdi',         desc:'Minimal effort!',search:'easy khichdi recipe'},
+      {emoji:'🍳',name:'Scrambled Eggs',  desc:'3 mins!',      search:'perfect scrambled eggs recipe'},
+      {emoji:'🍵',name:'Masala Chai',     desc:'Relaxing!',    search:'masala chai recipe'},
+      {emoji:'🍜',name:'Instant Soup',    desc:'Just add water!',search:'instant soup recipe easy'},
+      {emoji:'🥞',name:'Simple Pancakes', desc:'Comforting!',  search:'easy pancakes recipe simple'},
+      {emoji:'🧆',name:'Toast & Egg',     desc:'Classic!',     search:'egg on toast recipe easy'},
+    ],
+  },
+  excited:{
+    pranic:[
+      {emoji:'🥭',name:'Tropical Bowl',   desc:'Vibrant!',     search:'tropical fruit bowl recipe'},
+      {emoji:'🫐',name:'Berry Parfait',   desc:'Beautiful!',   search:'berry parfait recipe healthy'},
+      {emoji:'🥗',name:'Superfood Salad', desc:'Power meal!',  search:'superfood salad recipe'},
+      {emoji:'🍹',name:'Fruit Mocktail',  desc:'Celebrate!',   search:'fruit mocktail recipe festive'},
+      {emoji:'🥝',name:'Green Power Bowl',desc:'Energizing!',  search:'green power bowl recipe'},
+      {emoji:'🍓',name:'Strawberry Shake',desc:'Fun & fresh!', search:'strawberry shake recipe'},
+    ],
+    nonpranic:[
+      {emoji:'🎂',name:'Layer Cake',      desc:'Showstopper!', search:'layer cake recipe from scratch'},
+      {emoji:'🍣',name:'Homemade Sushi',  desc:'Impressive!',  search:'homemade sushi rolls recipe'},
+      {emoji:'🍦',name:'Ice Cream',       desc:'From scratch!',search:'homemade ice cream recipe no churn'},
+      {emoji:'🥐',name:'Croissants',      desc:'Bakery level!',search:'homemade croissants recipe'},
+      {emoji:'🍲',name:'Biryani',         desc:'Grand feast!', search:'chicken biryani recipe'},
+      {emoji:'🥩',name:'Beef Wellington', desc:'Fancy!',       search:'beef wellington recipe gordon ramsay'},
+    ],
+  },
+};
+
+let currentMood = null, messages = [], isStreaming = false;
+
+document.querySelectorAll('.mood-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMood = btn.dataset.mood;
+    const m = moodData[currentMood];
+    document.getElementById('mood-pill').textContent = m.emoji + ' ' + m.label;
+    document.getElementById('mood-pill').style.borderColor = btn.style.getPropertyValue('--mood-color');
+    document.getElementById('mood-pill').style.color = btn.style.getPropertyValue('--mood-color');
+    document.getElementById('speech').textContent = m.speech;
+    document.getElementById('chat-input').disabled = false;
+    document.getElementById('chat-input').placeholder = 'Ask Chef Shavi anything... 🍳';
+    document.getElementById('send-btn').disabled = false;
+    messages = [];
+    showPranaChoice();
+  });
+});
+
+function showPranaChoice() {
+  const area = document.getElementById('chat-area');
+  area.innerHTML = '';
+  const sec = document.createElement('div');
+  sec.className = 'prana-section';
+  sec.innerHTML = `
+    <div class="prana-title">🌿 What kind of food do you prefer?</div>
+    <div class="prana-grid">
+      <button class="prana-btn pranic" onclick="showFoodOptions('pranic')">
+        <div class="tooltip">🌿 Pranic food means food that is full of life energy (prana). These are fresh fruits, vegetables, nuts, and seeds that are natural and unprocessed. They boost your energy and keep your mind calm and clear!</div>
+        <span class="prana-icon">🌿</span>
+        <span class="prana-label">Pranic Food</span>
+        <span class="prana-sub">Fresh & energizing</span>
+      </button>
+      <button class="prana-btn nonpranic" onclick="showFoodOptions('nonpranic')">
+        <div class="tooltip">🍔 Non-Pranic food includes cooked meals, processed foods, meat, and items like onion & garlic. These are tasty and filling but have lower natural energy. Great for indulging and comfort eating!</div>
+        <span class="prana-icon">🍔</span>
+        <span class="prana-label">Non-Pranic Food</span>
+        <span class="prana-sub">Cooked & indulgent</span>
+      </button>
+    </div>`;
+  area.appendChild(sec);
+  area.scrollTop = area.scrollHeight;
+}
+
+function showFoodOptions(type) {
+  if (!currentMood) return;
+  const area = document.getElementById('chat-area');
+  area.innerHTML = '';
+  const items = foodData[currentMood][type];
+  const isP = type === 'pranic';
+  const sec = document.createElement('div');
+  sec.className = 'food-section';
+  sec.innerHTML = `
+    <div class="food-header">
+      <button class="back-btn" onclick="showPranaChoice()">← Back</button>
+      <div class="food-title">${isP ? '🌿 Pranic' : '🍔 Non-Pranic'} recipes for your mood!</div>
+    </div>
+    <div class="food-grid">${items.map(f =>
+      `<div class="food-card ${isP ? 'green-card' : 'red-card'}" onclick="openYoutube('${f.search}','${f.name}')">
+        <span class="food-emoji">${f.emoji}</span>
+        <div class="food-name">${f.name}</div>
+        <div class="food-desc">${f.desc}</div>
+      </div>`).join('')}
+    </div>`;
+  area.appendChild(sec);
+  area.scrollTop = 0;
+}
+
+function openYoutube(search, name) {
+  const url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(search);
+  window.open(url, '_blank');
+  const area = document.getElementById('chat-area');
+  const row = document.createElement('div');
+  row.className = 'msg-row';
+  row.innerHTML = `<div class="avatar bot">👩‍🍳</div>
+    <div class="bubble bot">Great choice! 🎉 Opening <strong>${name}</strong> on YouTube! 🍳<br><br>
+    <a class="yt-btn" href="${url}" target="_blank">▶ Watch on YouTube</a></div>`;
+  area.appendChild(row);
+  area.scrollTop = area.scrollHeight;
+}
+
+document.getElementById('chat-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+document.getElementById('chat-input').addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 90) + 'px';
+});
+
+function escHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function formatText(t){return escHtml(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');}
+
+async function sendMessage() {
+  if (isStreaming || !currentMood) return;
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = ''; isStreaming = true;
+  document.getElementById('send-btn').disabled = true;
+  const area = document.getElementById('chat-area');
+  const userRow = document.createElement('div');
+  userRow.className = 'msg-row user';
+  userRow.innerHTML = `<div class="avatar user">U</div><div class="bubble user">${escHtml(text)}</div>`;
+  area.appendChild(userRow);
+  area.scrollTop = area.scrollHeight;
+  messages.push({role:'user', content:text});
+  const botRow = document.createElement('div');
+  botRow.className = 'msg-row';
+  botRow.innerHTML = `<div class="avatar bot">👩‍🍳</div><div class="bubble bot typing" id="streaming-bubble"></div>`;
+  area.appendChild(botRow);
+  area.scrollTop = area.scrollHeight;
+  const bubble = document.getElementById('streaming-bubble');
+  let fullText = '';
+  try {
+    const res = await fetch('/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({mood: currentMood, messages})
+    });
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    while(true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      for (const line of decoder.decode(value).split('\n')) {
+        if (line.startsWith('data: ') && line !== 'data: [DONE]') {
+          try {
+            fullText += JSON.parse(line.slice(6)).text;
+            bubble.classList.remove('typing');
+            bubble.innerHTML = formatText(fullText);
+            area.scrollTop = area.scrollHeight;
+          } catch{}
+        }
+      }
+    }
+    messages.push({role:'assistant', content:fullText});
+  } catch {
+    bubble.innerHTML = '😅 Oops! Try again!';
+    bubble.classList.remove('typing');
+  }
+  isStreaming = false;
+  document.getElementById('send-btn').disabled = false;
+  input.focus();
+}
+
+function clearChat() {
+  messages = []; currentMood = null;
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('mood-pill').textContent = '🌸 Pick a mood!';
+  document.getElementById('mood-pill').style.borderColor = '';
+  document.getElementById('mood-pill').style.color = '';
+  document.getElementById('speech').textContent = "Hiii! Pick your mood & I'll find yummy recipes! 🍽️";
+  document.getElementById('chat-input').disabled = true;
+  document.getElementById('chat-input').placeholder = 'Pick a mood first! 🌸';
+  document.getElementById('send-btn').disabled = true;
+  document.getElementById('chat-area').innerHTML = `<div class="welcome" id="welcome">
+    <img src="/static/chef.png" style="width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid white;box-shadow:0 8px 24px rgba(255,143,163,0.3);animation:sway 3s ease-in-out infinite;margin-bottom:12px;display:block;margin-left:auto;margin-right:auto;"/>
+    <div class="welcome-title">Hii! I'm Chef Shavi!</div>
+    <p class="welcome-sub">Pick your mood and I'll show delicious food options — click any to watch on YouTube! 🍜🎂🥗</p>
+  </div>`;
+}
+</script>
+</body>
+</html>
